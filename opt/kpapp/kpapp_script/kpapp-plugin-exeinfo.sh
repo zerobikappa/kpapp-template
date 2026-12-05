@@ -410,13 +410,14 @@ function exeinfo_main_menu(){
             1 "1. set exe file location($TEMP_EXENAME)" \
             2 "2. set savedata directory location($TEMP_SAVEDATA_DIR)" \
             3 "3. set \$LANG for this game($TEMP_KPAPPLANG)" \
-            4 "4. ***write into exeinfo_profile" \
-            5 "5. ***cancel and exit without saving into exeinfo_profile" \
+            4 "4. add more introduction about the application" \
+            5 "5. ***write into exeinfo_profile" \
+            6 "6. ***cancel and exit without saving into exeinfo_profile" \
             --ok-label "go" --cancel-label "close")
         # result:
-        # $? return 0: click ok, also echo item tag(1/2/3/4/5)
+        # $? return 0: click ok, also echo item tag(1/2/3/4/5/6)
         # $? return 1: click cancel
-        [[ $? -eq 1 ]] && MENU_SELECT_ITEM=5
+        [[ $? -eq 1 ]] && MENU_SELECT_ITEM=6
     elif [[ $EXEINFO_GEN_METHOD == "zenity" ]];
     then
         MENU_SELECT_ITEM=$(zenity --width=800 --height=600 --list --title="exe info setting" \
@@ -426,12 +427,13 @@ function exeinfo_main_menu(){
             "1" "set exe file location($TEMP_EXENAME)" \
             "2" "set savedata directory location($TEMP_SAVEDATA_DIR)" \
             "3" "set \$LANG for this game($TEMP_KPAPPLANG)" \
-            "4" "***write into exeinfo_profile" \
-            "5" "***cancel and exit without saving into exeinfo_profile")
+            "4" "add more introduction about the application" \
+            "5" "***write into exeinfo_profile" \
+            "6" "***cancel and exit without saving into exeinfo_profile")
         # result:
-        # $? return 0: click ok, also echo item tag(1/2/3/4/5)
+        # $? return 0: click ok, also echo item tag(1/2/3/4/5/6)
         # $? return 1: click cancel
-        [[ $? -eq 1 ]] && MENU_SELECT_ITEM=5
+        [[ $? -eq 1 ]] && MENU_SELECT_ITEM=6
     elif [[ $EXEINFO_GEN_METHOD == "cli" ]];
     then
         while true; do
@@ -445,18 +447,21 @@ function exeinfo_main_menu(){
   1. set .exe file location
   2. set savedata directory location
   3. set \$LANG for this game
-  4. ***write into exeinfo_profile then exit
-  5. ***cancel and exit without saving into exeinfo_profile
+  4. add more introduction about the application
+  5. ***write into exeinfo_profile then exit
+  6. ***cancel and exit without saving into exeinfo_profile
 ##################################################
 EOF
-            read -p "select item (1/2/3/4/5):" MENU_SELECT_ITEM
+            read -p "select item (1/2/3/4/5/6):" MENU_SELECT_ITEM
             case "$MENU_SELECT_ITEM" in
-                1| 2| 3| 4| 5)
+                1| 2| 3| 4| 5| 6)
                     break
                     ;;
                 *)
                     clear
                     echo "invalid number. please input again!"
+                    echo "back to main menu after 5 seconds..."
+                    sleep 5
                     ;;
             esac
         done
@@ -786,6 +791,46 @@ please use locale-gen to generate locale setting first.\n" \
 
 
 ##############################################
+## Edit other description/information about
+## the application.
+# Required env:
+#   $EXEINFO_GEN_METHOD
+#
+function exeinfo_other_description(){
+    touch "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description
+    if [[ "$EXEINFO_GEN_METHOD" == "kdialog" ]];
+    then
+        kdialog --textinputbox "input other introduction about the application" "$(cat "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description)" > "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description.tmp
+        RETURN_STATUS="$?"
+    elif [[ "$EXEINFO_GEN_METHOD" == "zenity" ]];
+    then
+        zenity --text-info --editable --filename="$APPIMAGE_CACHE_DIR"/temp_exeinfo_description > "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description.tmp
+        RETURN_STATUS="$?"
+    else
+        clear
+        echo "Press Enter to edit $APPIMAGE_CACHE_DIR/temp_exeinfo_description with editor tool(default: vim)."
+        echo "If you would like to use other editor,"
+        echo "Please input editor command(e.g. nvim/nano/kate...) then press enter."
+        read -p "editor tool(default: vim): " TEMP_EDITOR
+        if [[ "$TEMP_EDITOR" == "" ]];
+        then
+            vim "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description
+        else
+            $TEMP_EDITOR "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description
+        fi
+        return
+    fi
+
+    if [[ $RETURN_STATUS -eq 0 && -f "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description.tmp ]];
+    then
+        cat "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description.tmp > "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description
+        rm "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description.tmp
+    fi
+}
+##############################################
+
+
+##############################################
 ## Save and export exeinfo file.
 # Required env:
 #   $EXEINFO_GEN_METHOD
@@ -921,10 +966,16 @@ SAVEDATA_DIR="$TEMP_SAVEDATA_DIR"
 KPAPPLANG="$TEMP_KPAPPLANG"
 EOF
     echo "saved into $APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile"
+
+    cat "$APPIMAGE_CACHE_DIR/temp_exeinfo_description" > "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_description"
+    echo "saved into $APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_description"
+
     if [[ -n "$TEMP_KPAPPLANG" ]];
     then
         cat "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile" > "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile.$TEMP_KPAPPLANG"
         echo "saved into $APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_profile.$TEMP_KPAPPLANG"
+        cat "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_description" > "$APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_description.$TEMP_KPAPPLANG"
+        echo "saved into $APPIMAGE_CACHE_DIR/opt/${KPAPP_NAME}/kpapp_exeinfo/exeinfo_description.$TEMP_KPAPPLANG"
     fi
     EXIT_MAIN_MENU=1
 
@@ -1013,8 +1064,11 @@ function exeinfo_main(){
             exeinfo_locale
         elif [[ $MENU_SELECT_ITEM -eq 4 ]];
         then
-            exeinfo_write_file
+            exeinfo_other_description
         elif [[ $MENU_SELECT_ITEM -eq 5 ]];
+        then
+            exeinfo_write_file
+        elif [[ $MENU_SELECT_ITEM -eq 6 ]];
         then
             exeinfo_confirm_exit
         else

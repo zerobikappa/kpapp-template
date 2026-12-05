@@ -3,6 +3,7 @@
 /.DirIcon
 /.vscode
 /output
+/temp_*
 /usr/bin/*
 /usr/share/drive_d/myapp_exeinfo/*
 /usr/share/drive_d/myapp_savedata/*
