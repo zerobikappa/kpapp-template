@@ -823,7 +823,8 @@ function exeinfo_other_description(){
 
     if [[ $RETURN_STATUS -eq 0 && -f "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description.tmp ]];
     then
-        cat "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description.tmp > "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description
+        # use echo to ensure a EOF marker at the end of file
+        echo "$(cat "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description.tmp)" > "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description
         rm "$APPIMAGE_CACHE_DIR"/temp_exeinfo_description.tmp
     fi
 }
