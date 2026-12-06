@@ -126,6 +126,7 @@ function print_version(){
         cat "$HERE"/../kpapp_exeinfo/exeinfo_description
     fi
 
+    echo ""
     if [[ -d $APPIMAGE ]];
     then
         #APPIMAGEKIT_VERSION="AppImageKit Version: (empty)(directly running from AppDir)"
