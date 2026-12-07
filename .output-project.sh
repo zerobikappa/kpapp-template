@@ -28,6 +28,10 @@ elif (ls "$HERE"/usr/share/metainfo/*.appdata.xml 2>/dev/null)
 then
     KPAPP_NAME=$(grep -zo "<provides>.*</provides>" "$HERE"/usr/share/metainfo/*.appdata.xml |grep "<binary>" -a|sed 's/^.*<binary>//'|sed 's/<\/binary>.*$//')
     echo "use default binary name from appdata.xml, KPAPP_NAME=$KPAPP_NAME"
+elif (ls "$HERE"/*.appdata.xml 2>/dev/null)
+then
+    KPAPP_NAME=$(grep -zo "<provides>.*</provides>" "$HERE"/*.appdata.xml |grep "<binary>" -a|sed 's/^.*<binary>//'|sed 's/<\/binary>.*$//')
+    echo "use default binary name from appdata.xml, KPAPP_NAME=$KPAPP_NAME"
 fi
 
 if [ -z "$KPAPP_NAME" ];
