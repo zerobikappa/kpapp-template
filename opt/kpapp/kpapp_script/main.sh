@@ -2,7 +2,7 @@
 
 # AppRun Script version
 # date -u +%s
-KPAPPRUN_VERSION=4.0.3
+KPAPPRUN_VERSION=4.0.4
 export KPAPPRUN_VERSION
 
 

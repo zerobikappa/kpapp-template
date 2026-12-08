@@ -202,14 +202,14 @@ function wine_restore_prefix(){
         ln -sfnv ../../../../../kpapp_fonts "$WINEPREFIX/drive_c/windows/Fonts"
     fi
 
-    if [[ -d "$WINEPREFIX/drive_c/users/$USER/AppData/Roaming" && ! -L "$WINEPREFIX/drive_c/users/$USER/AppData/Roaming" ]];
+    if [[ -d "$WINEPREFIX/drive_c/users/$USER/AppData" && ! -L "$WINEPREFIX/drive_c/users/$USER/AppData" ]];
     then
         mkdir -p "$MNT_HOME/AppData"
-        mv -f "$WINEPREFIX/drive_c/users/$USER/AppData/Roaming" "$MNT_HOME/AppData"
-        rm -rf "$WINEPREFIX/drive_c/users/$USER/AppData/Roaming"
+        mv -f "$WINEPREFIX/drive_c/users/$USER/AppData"/* "$MNT_HOME/AppData"
+        rm -rf "$WINEPREFIX/drive_c/users/$USER/AppData"
     fi
-    #refer path: .../${MNT_KPAPP}/opt/${KPAPP_NAME}/kpapp_prefix/wine.win64/pfx/drive_c/users/$USER/AppData/Roaming
-    ln -sfnv ../../../../../../../../../home/public_user/AppData/Roaming "$WINEPREFIX/drive_c/users/$USER/AppData/Roaming"
+    #refer path: .../${MNT_KPAPP}/opt/${KPAPP_NAME}/kpapp_prefix/wine.win64/pfx/drive_c/users/$USER/AppData
+    ln -sfnv ../../../../../../../../home/public_user/AppData "$WINEPREFIX/drive_c/users/$USER/AppData"
 
     echo "end >>>>>>>> [${FUNCNAME[0]}]" >&3
 }
