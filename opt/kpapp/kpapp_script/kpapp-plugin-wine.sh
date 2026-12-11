@@ -363,6 +363,8 @@ function wine_run_exe(){
         walkthrough_browser
     fi
 
+    patch_replace
+
     if [[ $SAVEDATA_FLAG -eq 1 ]];
     then
         echo "[${FUNCNAME[0]}:90%] load full achieved savedata"

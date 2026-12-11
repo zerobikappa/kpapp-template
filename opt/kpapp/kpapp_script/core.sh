@@ -692,13 +692,13 @@ function savedata_restore(){
         return
     fi
 
-    echo ""
-    echo "remove temp savedata..."
-    find "$MNT_KPAPP/kpapp_savedata/" -mindepth 1 -type f -print0 | while read -d $'\0' SAVEDATA_TEMP;
-    do
-        rm -fv "$SAVEDATA_DIR/${SAVEDATA_TEMP#"$MNT_KPAPP/kpapp_savedata/"}" 2>/dev/null
-    done
-    unset SAVEDATA_TEMP
+    #echo ""
+    #echo "remove temp savedata..."
+    #find "$MNT_KPAPP/kpapp_savedata/" -mindepth 1 -type f -print0 | while read -d $'\0' SAVEDATA_TEMP;
+    #do
+    #    rm -fv "$SAVEDATA_DIR/${SAVEDATA_TEMP#"$MNT_KPAPP/kpapp_savedata/"}" 2>/dev/null
+    #done
+    #unset SAVEDATA_TEMP
 
     echo ""
     echo "restore user savedata..."
@@ -744,6 +744,35 @@ EOF
 
 ##############################################
 
+
+##############################################
+## patch language patch
+# required env:
+#     $MNT_KPAPP
+#     $HOME_FAKE
+#     $EXE_LDIR (from exeinfo file)
+#     $KPAPPLANG (from exeinfo file)
+function patch_replace(){
+    echo "start >>>>>>>> [${FUNCNAME[0]}]" >&3
+
+    HOME="$HOME_FAKE"
+    exeinfo_user_dirs
+    exeinfo_load_file
+
+    if [[ "$(cat "$MNT_KPAPP/.patched_lang")" == "$KPAPPLANG" ]];
+    then
+        echo "Already patched language pack, skip patching."
+        return
+    fi
+
+    if [[ -d "$MNT_KPAPP/kpapp_patch_lang/patch.$KPAPPLANG" ]] && [[ -n "$(ls "$MNT_KPAPP/kpapp_patch_lang/patch.$KPAPPLANG")" ]];
+    then
+        echo "patch language pack..."
+        cp "$MNT_KPAPP/kpapp_patch_lang/patch.$KPAPPLANG"/* -afv "$MNT_KPAPP/$EXE_LDIR"
+        echo "$KPAPPLANG" > "$MNT_KPAPP/.patched_lang"
+    fi
+}
+##############################################
 
 
 ##############################################
