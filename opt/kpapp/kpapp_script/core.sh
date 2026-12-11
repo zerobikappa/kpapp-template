@@ -692,13 +692,13 @@ function savedata_restore(){
         return
     fi
 
-    echo ""
-    echo "remove temp savedata..."
-    find "$MNT_KPAPP/kpapp_savedata/" -mindepth 1 -type f -print0 | while read -d $'\0' SAVEDATA_TEMP;
-    do
-        rm -fv "$SAVEDATA_DIR/${SAVEDATA_TEMP#"$MNT_KPAPP/kpapp_savedata/"}" 2>/dev/null
-    done
-    unset SAVEDATA_TEMP
+    #echo ""
+    #echo "remove temp savedata..."
+    #find "$MNT_KPAPP/kpapp_savedata/" -mindepth 1 -type f -print0 | while read -d $'\0' SAVEDATA_TEMP;
+    #do
+    #    rm -fv "$SAVEDATA_DIR/${SAVEDATA_TEMP#"$MNT_KPAPP/kpapp_savedata/"}" 2>/dev/null
+    #done
+    #unset SAVEDATA_TEMP
 
     echo ""
     echo "restore user savedata..."
