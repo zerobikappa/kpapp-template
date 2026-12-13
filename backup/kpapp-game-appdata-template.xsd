@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- オリジナルのルールが一部含まれています。公式ルールではありません。 -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified">
+
+  <!-- ローカルの xml.xsd を参照 -->
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+             schemaLocation="https://www.w3.org/2001/xml.xsd"/>
+
+  <!-- ルート要素 <component> -->
+  <xs:element name="component" nillable="true">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="1" name="id" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>type="xs:string"</xs:documentation>
+            <xs:documentation>格式为：反向域名.作者名_命令名</xs:documentation>
+            <xs:documentation>例如网站为：www.github.com，作者名：zerobikappa，命令名：apptool</xs:documentation>
+            <xs:documentation>则id为：com.github.zerobikappa_apptool</xs:documentation>
+            <xs:documentation>不能包含连字符“-”，如果有则需要替换成下划线“_”</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="1" maxOccurs="unbounded" name="name" type="localizedStringType">
+          <xs:annotation>
+            <xs:documentation>type="localizedStringType"</xs:documentation>
+            <xs:documentation>如果是英文，首字母需要大写</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="1" maxOccurs="unbounded" name="summary" type="localizedStringType">
+          <xs:annotation>
+            <xs:documentation>type="localizedStringType"</xs:documentation>
+            <xs:documentation>句子的首字母需要大写，句子结尾不能有句号“.”</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="1" maxOccurs="1" name="metadata_license" type="metadataLicenseType">
+          <xs:annotation>
+            <xs:documentation>type="metadataLicenseType"</xs:documentation>
+            <xs:documentation>不知道选什么的时候，选FSFAP</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="1" maxOccurs="1" name="project_license" type="projectLicenseType">
+          <xs:annotation>
+            <xs:documentation>type="projectLicenseType"</xs:documentation>
+            <xs:documentation>不知道选什么的时候，选CC0-1.0或MIT</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="1" maxOccurs="1" name="developer" type="developerType">
+          <xs:annotation>
+            <xs:documentation>type="developerType"</xs:documentation>
+            <xs:documentation>作者信息</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="1" maxOccurs="unbounded" name="description" type="descriptionType">
+          <xs:annotation>
+            <xs:documentation>type="descriptionType"</xs:documentation>
+            <xs:documentation>（optional）要求首段落有100字以上</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" maxOccurs="1" name="content_rating" type="contentRatingType">
+          <xs:annotation>
+            <xs:documentation>type="contentRatingType"</xs:documentation>
+            <xs:documentation>年龄分级</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="1" maxOccurs="unbounded" name="launchable" type="launchableType">
+          <xs:annotation>
+            <xs:documentation>type="launchableType"</xs:documentation>
+            <xs:documentation>在软件中心启动软件时，实际启动的文件</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="1" maxOccurs="unbounded" name="url" type="urlType">
+          <xs:annotation>
+            <xs:documentation>type="urlType"</xs:documentation>
+            <xs:documentation>相关网址</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="1" maxOccurs="1" name="screenshots" type="screenshotsType">
+          <xs:annotation>
+            <xs:documentation>type="screenshotsType"</xs:documentation>
+            <xs:documentation>软件截图</xs:documentation>
+            <xs:documentation>appimage要求至少有一张图片</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="1" maxOccurs="1" name="provides" type="providesType">
+          <xs:annotation>
+            <xs:documentation>type="providesType"</xs:documentation>
+            <xs:documentation>该软件提供的二进制文件或共享库，避免与其他软件名发生冲突</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" maxOccurs="unbounded" name="releases" type="releasesType">
+          <xs:annotation>
+            <xs:documentation></xs:documentation>
+            <xs:documentation></xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" maxOccurs="unbounded" name="categories" type="categoriesType">
+          <xs:annotation>
+            <xs:documentation></xs:documentation>
+            <xs:documentation></xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" maxOccurs="unbounded" name="keywords" type="keywordsType">
+          <xs:annotation>
+            <xs:documentation></xs:documentation>
+            <xs:documentation></xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:any namespace="##other" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="type" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="desktop-application"/>
+            <xs:enumeration value="desktop"/>
+            <xs:enumeration value="console-application"/>
+            <xs:enumeration value="web-application"/>
+            <xs:enumeration value="addon"/>
+            <xs:enumeration value="font"/>
+            <xs:enumeration value="codec"/>
+            <xs:enumeration value="inputmethod"/>
+            <xs:enumeration value="firmware"/>
+            <xs:enumeration value="driver"/>
+            <xs:enumeration value="localization"/>
+            <xs:enumeration value="service"/>
+            <xs:enumeration value="repository"/>
+            <xs:enumeration value="operating-system"/>
+            <xs:enumeration value="runtime"/>
+            <xs:enumeration value="generic"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- <metadata_license> 許可リスト（AppStream公式仕様準拠） -->
+  <!-- refer function as_license_is_metadata_license_id() in below link: -->
+  <!-- https://github.com/ximion/appstream/blob/main/src/as-spdx.c -->
+  <xs:simpleType name="metadataLicenseType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FSFAP"/>
+      <xs:enumeration value="MIT"/>
+      <xs:enumeration value="0BSD"/>
+      <xs:enumeration value="CC0-1.0"/>
+      <xs:enumeration value="CC-BY-3.0"/>
+      <xs:enumeration value="CC-BY-4.0"/>
+      <xs:enumeration value="CC-BY-SA-3.0"/>
+      <xs:enumeration value="CC-BY-SA-4.0"/>
+      <xs:enumeration value="GFDL-1.1"/>
+      <xs:enumeration value="GFDL-1.2"/>
+      <xs:enumeration value="GFDL-1.3"/>
+      <xs:enumeration value="BSL-1.0"/>
+      <xs:enumeration value="FTL"/>
+      <xs:enumeration value="FSFUL"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- <project_license> 主要SPDXライセンスリスト -->
+  <xs:simpleType name="projectLicenseType">
+    <xs:restriction base="xs:string">
+      <!-- パーミッシブ系（許容型） -->
+      <xs:enumeration value="CC0-1.0"/>
+      <xs:enumeration value="MIT"/>
+      <xs:enumeration value="Apache-2.0"/>
+      <xs:enumeration value="BSD-2-Clause"/>
+      <xs:enumeration value="BSD-3-Clause"/>
+      <xs:enumeration value="ISC"/>
+      <xs:enumeration value="0BSD"/>
+      <xs:enumeration value="Unlicense"/>
+      <xs:enumeration value="Zlib"/>
+      <xs:enumeration value="BSL-1.0"/>
+      <!-- GPL系 -->
+      <xs:enumeration value="GPL-2.0-only"/>
+      <xs:enumeration value="GPL-2.0-or-later"/>
+      <xs:enumeration value="GPL-3.0-only"/>
+      <xs:enumeration value="GPL-3.0-or-later"/>
+      <!-- LGPL系 -->
+      <xs:enumeration value="LGPL-2.1-only"/>
+      <xs:enumeration value="LGPL-2.1-or-later"/>
+      <xs:enumeration value="LGPL-3.0-only"/>
+      <xs:enumeration value="LGPL-3.0-or-later"/>
+      <!-- AGPL系 -->
+      <xs:enumeration value="AGPL-3.0-only"/>
+      <xs:enumeration value="AGPL-3.0-or-later"/>
+      <!-- Mozilla / Eclipse -->
+      <xs:enumeration value="MPL-2.0"/>
+      <xs:enumeration value="EPL-1.0"/>
+      <xs:enumeration value="EPL-2.0"/>
+      <!-- コンテンツ・フォント系 -->
+      <xs:enumeration value="CC-BY-4.0"/>
+      <xs:enumeration value="CC-BY-SA-4.0"/>
+      <xs:enumeration value="OFL-1.1"/>
+      <!-- プロプライエタリ・その他（AppStream独自拡張） -->
+      <xs:enumeration value="LicenseRef-proprietary"/>
+      <xs:enumeration value="LicenseRef-free"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- 多言語文字列型 -->
+  <xs:complexType name="localizedStringType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute ref="xml:lang" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- <description> 構造 -->
+  <xs:complexType name="descriptionType">
+    <xs:choice maxOccurs="unbounded">
+      <xs:element name="p" type="localizedStringType">
+        <xs:annotation>
+          <xs:documentation>填写文字段落。用于连续文本，如软件简介、功能概述。内容按阅读顺序自然排列，无特殊标记，适合完整句子或说明性文字。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ul" type="listType">
+        <xs:annotation>
+          <xs:documentation>填写有序列表。用于强调顺序的条目，如安装步骤、使用流程、版本发布顺序。每项前自动带数字编号，表示“先做这个，再做那个”。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ol" type="listType">
+        <xs:annotation>
+          <xs:documentation>填写无序列表。用于并列、无先后关系的条目，如功能清单、支持格式、特性列表。每项前默认带圆点符号，打乱顺序不影响理解。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:choice>
+  </xs:complexType>
+
+  <xs:complexType name="listType">
+    <xs:sequence>
+      <xs:element name="li" type="localizedStringType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- <launchable> -->
+  <xs:complexType name="launchableType">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="type" use="required">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="desktop-id">
+                <xs:annotation>
+                  <xs:documentation>格式：{component-id}.desktop</xs:documentation>
+                  <xs:documentation>若component id为：com.website.example.author_command</xs:documentation>
+                  <xs:documentation>则此处填：com.website.example.author_command.desktop</xs:documentation>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="url"/>
+              <xs:enumeration value="service"/>
+              <xs:enumeration value="cockpit-manifest"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:attribute>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- <url> -->
+  <xs:complexType name="urlType">
+    <xs:simpleContent>
+      <xs:extension base="xs:anyURI">
+        <xs:attribute name="type" use="required">
+          <xs:simpleType>
+            <xs:restriction base="xs:string">
+              <xs:enumeration value="homepage">
+                <xs:annotation>
+                  <xs:documentation>软件的主页网址</xs:documentation>
+                  <xs:documentation>appimage要求必须填此项</xs:documentation>
+                </xs:annotation>
+              </xs:enumeration>
+              <xs:enumeration value="bugtracker"/>
+              <xs:enumeration value="faq"/>
+              <xs:enumeration value="help"/>
+              <xs:enumeration value="donation"/>
+              <xs:enumeration value="translate"/>
+              <xs:enumeration value="contact"/>
+              <xs:enumeration value="vcs-browser"/>
+              <xs:enumeration value="contribute"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:attribute>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- <screenshots> -->
+  <xs:complexType name="screenshotsType">
+    <xs:sequence>
+      <xs:element name="screenshot" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="image" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:simpleContent>
+                  <xs:extension base="xs:anyURI">
+                    <xs:attribute name="type" type="xs:string" use="optional"/>
+                    <xs:attribute name="width" type="xs:positiveInteger" use="optional"/>
+                    <xs:attribute name="height" type="xs:positiveInteger" use="optional"/>
+                    <xs:attribute ref="xml:lang" use="optional"/>
+                  </xs:extension>
+                </xs:simpleContent>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="caption" type="localizedStringType" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+          <xs:attribute name="type" type="xs:string" use="optional"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- <releases> -->
+  <xs:complexType name="releasesType">
+    <xs:sequence>
+      <xs:element name="release" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="description" type="descriptionType" minOccurs="0"/>
+            <xs:element name="url" type="xs:anyURI" minOccurs="0"/>
+          </xs:sequence>
+          <xs:attribute name="version" type="xs:string" use="required"/>
+          <xs:attribute name="date" type="xs:date" use="optional"/>
+          <xs:attribute name="timestamp" type="xs:unsignedLong" use="optional"/>
+          <xs:attribute name="type" type="xs:string" use="optional"/>
+          <xs:attribute name="urgency" type="xs:string" use="optional"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- <content_rating> -->
+  <xs:complexType name="contentRatingType">
+    <xs:sequence>
+      <xs:element name="content_attribute" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="oarsRatingValueType">
+              <xs:attribute name="id" type="oarsAttributeIdType" use="required"/>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="type" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="oars-1.1"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:simpleType name="oarsRatingValueType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="none">
+        <xs:annotation>
+          <xs:documentation>程度：无</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="mild">
+        <xs:annotation>
+          <xs:documentation>程度：轻度</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="moderate">
+        <xs:annotation>
+          <xs:documentation>程度：中度</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="intense">
+        <xs:annotation>
+          <xs:documentation>程度：强烈</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="oarsAttributeIdType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="violence-cartoon">
+        <xs:annotation>
+          <xs:documentation>卡通暴力</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="violence-fantasy">
+        <xs:annotation>
+          <xs:documentation>幻想暴力</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="violence-realistic">
+        <xs:annotation>
+          <xs:documentation>写实暴力</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="violence-bloodshed">
+        <xs:annotation>
+          <xs:documentation>血腥场面</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="violence-sexual">
+        <xs:annotation>
+          <xs:documentation>性暴力</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="drugs-alcohol">
+        <xs:annotation>
+          <xs:documentation>酒精</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="drugs-narcotics">
+        <xs:annotation>
+          <xs:documentation>麻醉品/毒品</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="drugs-tobacco">
+        <xs:annotation>
+          <xs:documentation>烟草</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="sex-nudity">
+        <xs:annotation>
+          <xs:documentation>裸露</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="sex-themes">
+        <xs:annotation>
+          <xs:documentation>性主题</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="sex-homosexuality">
+        <xs:annotation>
+          <xs:documentation>同性恋内容</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="sex-prostitution">
+        <xs:annotation>
+          <xs:documentation>卖淫</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="sex-adultery">
+        <xs:annotation>
+          <xs:documentation>通奸</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="sex-appearance">
+        <xs:annotation>
+          <xs:documentation>性暗示外观</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="language-profanity">
+        <xs:annotation>
+          <xs:documentation>粗俗用语</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="language-humor">
+        <xs:annotation>
+          <xs:documentation>低俗幽默</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="language-discrimination">
+        <xs:annotation>
+          <xs:documentation>歧视性语言</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="social-chat">
+        <xs:annotation>
+          <xs:documentation>社交聊天</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="social-info">
+        <xs:annotation>
+          <xs:documentation>个人信息收集</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="social-audio">
+        <xs:annotation>
+          <xs:documentation>语音社交</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="social-location">
+        <xs:annotation>
+          <xs:documentation>位置信息</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="social-contacts">
+        <xs:annotation>
+          <xs:documentation>联系人信息</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="money-advertising">
+        <xs:annotation>
+          <xs:documentation>广告</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="money-purchasing">
+        <xs:annotation>
+          <xs:documentation>应用内购买</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="money-gambling">
+        <xs:annotation>
+          <xs:documentation>赌博</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- <developer> -->
+  <xs:complexType name="developerType">
+    <xs:sequence>
+      <xs:element name="name" type="localizedStringType" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <!-- <xs:attribute name="id" type="xs:string" use="optional"/> -->
+    <xs:attribute name="id" type="xs:string" use="required">
+      <xs:annotation>
+        <xs:documentation>使用主页网址的反向DNS字符串</xs:documentation>
+        <xs:documentation>例如主页为www.example.website.com</xs:documentation>
+        <xs:documentation>则developer id为：com.example.website</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <!-- <categories> -->
+  <xs:complexType name="categoriesType">
+    <xs:sequence>
+      <xs:element name="category" type="xs:string" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- <keywords> -->
+  <xs:complexType name="keywordsType">
+    <xs:sequence>
+      <xs:element name="keyword" type="localizedStringType" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- <provides> -->
+  <xs:complexType name="providesType">
+    <xs:choice maxOccurs="unbounded">
+      <xs:element name="binary" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>安装到/usr/bin目录中的二进制文件名字</xs:documentation>
+          <xs:documentation>正常格式：{命令名}</xs:documentation>
+          <xs:documentation>由于我打包的软件里有许多软件都有相同的命令名</xs:documentation>
+          <xs:documentation>所以我给二进制文件的文件名加上作者名，加以区分</xs:documentation>
+          <xs:documentation>我惯用的格式：{作者名}-{命令名}</xs:documentation>
+          <xs:documentation>如果软件在/usr/bin目录里安装了一个名为author-command的二进制文件</xs:documentation>
+          <xs:documentation>则此处填：author-command</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="id" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>格式：与{launchable desktop-id}相同的值</xs:documentation>
+          <xs:documentation>若launchable中desktop-id的值为：com.website.example.author_command.desktop</xs:documentation>
+          <xs:documentation>则此处同样填：com.website.example.author_command.desktop</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="library" type="xs:string"/>
+      <xs:element name="mediatype" type="xs:string"/>
+      <xs:element name="dbus" type="xs:anyType"/>
+      <xs:any namespace="##other" processContents="lax"/>
+    </xs:choice>
+  </xs:complexType>
+
+</xs:schema>
+
