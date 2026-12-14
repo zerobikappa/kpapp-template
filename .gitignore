@@ -2,6 +2,9 @@
 *.appimage
 /.DirIcon
 /.vscode
+/backup/*.xml
+/backup/*.desktop
+/backup/*.temp
 /output
 /temp_*
 /usr/bin/*
@@ -9,5 +12,6 @@
 /usr/share/drive_d/myapp_savedata/*
 /usr/share/drive_d/myapp_patch_reg/win32/*
 /usr/share/drive_d/myapp_patch_reg/win64/*
+!example.appdata.xml
 !winedbg.patch1.reg
 !.gitkeep
