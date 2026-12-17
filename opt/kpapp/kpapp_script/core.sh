@@ -538,7 +538,7 @@ function atexit() {
     fi
 
     echo "[${FUNCNAME[0]}:40%] removing drive symlink from wine prefix"
-    find "$WINEPREFIX/dosdevices" -mindepth 1 -maxdepth 1 ! -name "c:" ! -name "d:" -exec rm -rf "{}" \;
+    find "$WINEPREFIX/dosdevices" -mindepth 1 -maxdepth 1 ! -name "c:" ! -name "d:" ! -name "y:" ! -name "z:" -exec rm -rf "{}" \;
     echo "[${FUNCNAME[0]}:50%] killing unionfs"
 
     mpPlugin_fusetool_unmount
